@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="description" content="写给小琳的推箱子 · 多关卡小彩蛋" />
+  <title>小琳の推箱子</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb a" aria-hidden="true"></div>
+  <div class="bg-orb b" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="top">
+      <button type="button" class="brand-btn" id="brand-btn" title="点点看">
+        <span class="for-her">To 小琳</span>
+        <h1 class="brand">推箱子</h1>
+      </button>
+      <p class="tagline" id="tagline">把心意推到心形位置上</p>
+    </header>
+
+    <section class="hud">
+      <div class="stat"><span class="lbl">关卡</span><span class="val" id="level">1</span></div>
+      <div class="stat"><span class="lbl">步数</span><span class="val" id="steps">0</span></div>
+      <div class="stat"><span class="lbl">推箱</span><span class="val" id="pushes">0</span></div>
+      <div class="stat"><span class="lbl">进度</span><span class="val" id="progress">0/20</span></div>
+    </section>
+
+    <p class="hint" id="hint">方向键 / 滑动 / 下方按钮都可以移动</p>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage" role="application" aria-label="推箱子地图"></div>
+      <div class="overlay" id="overlay">
+        <div class="card">
+          <p class="seal">给小琳的关卡</p>
+          <h2 id="overlay-title">准备好了吗？</h2>
+          <p id="overlay-msg">把所有箱子推到粉色标记上。路上藏着小彩蛋哦。</p>
+          <button type="button" class="btn" id="overlay-btn">开始第 1 关</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pad" aria-label="方向控制">
+      <button type="button" class="pad-btn" data-dir="up" aria-label="上">▲</button>
+      <div class="pad-mid">
+        <button type="button" class="pad-btn" data-dir="left" aria-label="左">◀</button>
+        <button type="button" class="pad-btn ghost" id="undo-btn" aria-label="撤销">↩</button>
+        <button type="button" class="pad-btn" data-dir="right" aria-label="右">▶</button>
+      </div>
+      <button type="button" class="pad-btn" data-dir="down" aria-label="下">▼</button>
+    </div>
+
+    <footer class="foot">
+      <button type="button" class="btn btn-ghost" id="reset-btn">重置本关</button>
+      <button type="button" class="btn btn-ghost" id="select-btn">选关</button>
+    </footer>
+  </main>
+
+  <div class="modal hidden" id="level-modal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>选择关卡</h3>
+      <div class="level-grid" id="level-grid"></div>
+      <button type="button" class="btn btn-ghost" id="close-modal">关闭</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" aria-live="polite"></div>
+
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
